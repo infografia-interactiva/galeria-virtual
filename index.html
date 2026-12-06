@@ -6,13 +6,20 @@
   <title>Infografía científica | Exposición virtual</title>
   <link rel="shortcut icon" href="TemplateData/favicon.ico">
   <link rel="stylesheet" href="TemplateData/diagnostics.css">
-  <link rel="stylesheet" href="TemplateData/style.css?v=4">
+  <link rel="stylesheet" href="TemplateData/style.css?v=5">
   <script src="TemplateData/diagnostics.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="identity"><span class="eyebrow">Exposición virtual</span><h1>Infografía científica <span>· Lenguaje visual para entender la biodiversidad</span></h1></div>
-    <button id="help-button" type="button" aria-controls="help-panel" aria-expanded="false">Cómo recorrer</button>
+    <div class="identity"><span class="eyebrow">UNAM · Facultad de Artes y Diseño</span><h1>Infografía científica <span>· Lenguaje visual para entender la biodiversidad</span></h1></div>
+    <nav class="site-nav" aria-label="Secciones de la exposición">
+      <button type="button" data-view="inicio" aria-current="page">Inicio</button>
+      <button type="button" data-view="recorrido">Recorrido virtual</button>
+      <button type="button" data-view="acerca">Acerca de</button>
+      <button type="button" data-view="obras">Obras y autores</button>
+      <button type="button" data-view="creditos">Créditos</button>
+      <button id="help-button" type="button" aria-controls="help-panel" aria-expanded="false">Cómo recorrer</button>
+    </nav>
   </header>
   <main id="unity-container">
     <div id="unity-fullscreen-container">
@@ -28,10 +35,11 @@
       </div>
       <section id="welcome" aria-labelledby="welcome-title">
         <div class="welcome-content">
-          <span class="eyebrow">Arte · Ciencia · Biodiversidad</span>
-          <h2 id="welcome-title">Infografía científica</h2>
-          <p class="subtitle">Lenguaje visual para entender la biodiversidad</p>
-          <p>Explora la exposición en un recorrido libre y descubre cinco estaciones multimedia con acceso a sus infografías interactivas.</p>
+          <div class="invitation">La Facultad de Artes y Diseño de la UNAM<br><span>invita a la</span></div>
+          <p class="exhibition-label">Exposición virtual</p>
+          <h2 id="welcome-title">Infografía científica:</h2>
+          <p class="subtitle">lenguaje visual para entender la <em>biodiversidad</em></p>
+          <p>Infografías impresas e interactivas realizadas por los alumnos del<br><strong>Diplomado en Ilustración, infografía digital e interactiva y visualización de datos para la ciencia.</strong></p>
           <button id="enter-button" class="primary" type="button">Entrar a la exposición</button>
           <p class="small">En dispositivos táctiles, se recomienda la orientación horizontal.</p>
         </div>
@@ -43,6 +51,14 @@
           <h3>Teléfono o tableta</h3><p>Usa el joystick izquierdo para desplazarte y desliza el dedo por la zona derecha para mirar. Se recomienda colocar el dispositivo horizontalmente.</p>
           <h3>Estaciones multimedia</h3><p>Acércate a una estación para reproducir o detener su video, o abrir la infografía interactiva en otra pestaña.</p>
           <button id="close-help" type="button" class="primary">Cerrar instrucciones</button>
+        </div>
+      </section>
+      <section id="info-panel" class="info-panel" hidden aria-label="Información de la exposición">
+        <div class="info-content">
+          <article data-section="acerca" hidden><span class="eyebrow">Contexto académico</span><h2 tabindex="-1">Acerca de la exposición</h2><p class="lead">Un encuentro entre la ilustración, la comunicación visual y la divulgación científica.</p><p>La exposición virtual reúne infografías impresas e interactivas realizadas por los alumnos del Diplomado en Ilustración, infografía digital e interactiva y visualización de datos para la ciencia, de la Facultad de Artes y Diseño de la UNAM.</p><p>El recorrido tridimensional permite apreciar las piezas gráficas en su contexto museográfico, consultar videos demostrativos y acceder a las infografías interactivas originales.</p></article>
+          <article data-section="obras" hidden><span class="eyebrow">Producción de los alumnos</span><h2 tabindex="-1">Obras y autores</h2><p>Infografías interactivas disponibles en las cinco estaciones multimedia.</p><div class="works-grid"><article class="work"><span class="eyebrow">Infografía interactiva</span><h3>Abeja del nopal</h3><p>Ximena Yáñez Rosalez</p><a href="https://infografia-interactiva.github.io/interactivos-cientificos/generacion-2026/abeja/" target="_blank" rel="noopener noreferrer">Abrir interactivo ↗</a></article><article class="work"><span class="eyebrow">Infografía interactiva</span><h3>Ácaro plumícola <i>Protonyssus</i></h3><p>Laura Emilia Hernández Ocádiz</p><a href="https://infografia-interactiva.github.io/interactivos-cientificos/generacion-2026/acaro/" target="_blank" rel="noopener noreferrer">Abrir interactivo ↗</a></article><article class="work"><span class="eyebrow">Infografía interactiva</span><h3><i>Bauhinia divaricata</i> L.</h3><p>Leticia Vadillo</p><a href="https://infografia-interactiva.github.io/interactivos-cientificos/generacion-2026/flor/" target="_blank" rel="noopener noreferrer">Abrir interactivo ↗</a></article><article class="work"><span class="eyebrow">Infografía interactiva</span><h3>Carpintero imperial</h3><p>Lilian Tendilla Núñez</p><a href="https://infografia-interactiva.github.io/interactivos-cientificos/generacion-2026/imperial/" target="_blank" rel="noopener noreferrer">Abrir interactivo ↗</a></article><article class="work"><span class="eyebrow">Infografía interactiva</span><h3>Latidos de madera</h3><p>Isaura Rebeca Zamora López</p><a href="https://infografia-interactiva.github.io/interactivos-cientificos/generacion-2026/madera/" target="_blank" rel="noopener noreferrer">Abrir interactivo ↗</a></article></div><h3>Infografías impresas</h3><p>Las piezas impresas pueden apreciarse durante el recorrido virtual. Su catálogo individual se incorporará posteriormente.</p></article>
+          <article data-section="creditos" hidden><span class="eyebrow">Reconocimientos</span><h2 tabindex="-1">Créditos</h2><dl class="credits"><dt>Institución convocante</dt><dd>Facultad de Artes y Diseño · Universidad Nacional Autónoma de México</dd><dt>Producción académica</dt><dd>Alumnos del Diplomado en Ilustración, infografía digital e interactiva y visualización de datos para la ciencia.</dd><dt>Autoría de los interactivos</dt><dd>Ximena Yáñez Rosalez · Laura Emilia Hernández Ocádiz · Leticia Vadillo · Lilian Tendilla Núñez · Isaura Rebeca Zamora López</dd><dt>Coordinación académica, equipo docente, museografía y desarrollo tecnológico</dt><dd>Créditos individuales en preparación.</dd></dl></article>
+          <button id="return-view" class="primary" type="button">Volver</button>
         </div>
       </section>
       <div id="unity-warning" role="alert" hidden></div>
@@ -72,6 +88,28 @@
     const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     document.documentElement.classList.toggle('touch-device', mobile);
+    const infoPanel = document.querySelector('#info-panel');
+    const navButtons = [...document.querySelectorAll('[data-view]')];
+    let currentView = 'inicio';
+    let returnView = 'inicio';
+    function navigate(view) {
+      if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+      setHelp(false);
+      if (view === 'recorrido' && !started) enterButton.click();
+      const info = ['acerca','obras','creditos'].includes(view);
+      if (info && !['acerca','obras','creditos'].includes(currentView)) returnView = currentView;
+      currentView = view;
+      welcome.hidden = view !== 'inicio';
+      infoPanel.hidden = !info;
+      infoPanel.querySelectorAll('[data-section]').forEach(el => { el.hidden = el.dataset.section !== view; });
+      navButtons.forEach(b => { if (b.dataset.view === view) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+      enterButton.textContent = started ? 'Volver al recorrido' : 'Entrar a la exposición';
+      if (info) { infoPanel.scrollTop = 0; infoPanel.querySelector('[data-section="'+view+'"] h2').focus(); }
+      else if (view === 'recorrido' && instance) canvas.focus();
+      else if (view === 'inicio') enterButton.focus();
+    }
+    navButtons.forEach(b => b.addEventListener('click', () => navigate(b.dataset.view)));
+    document.querySelector('#return-view').addEventListener('click', () => navigate(returnView));
     function setHelp(open) {
       if (open && document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
       help.hidden = !open;
@@ -108,8 +146,10 @@
       unityShowBanner('No fue posible iniciar la galería. Recarga la página para intentarlo nuevamente. ' + String(message), 'error');
     }
     enterButton.addEventListener('click', () => {
-      if (started) return;
+      if (started) { if (currentView !== 'recorrido') navigate('recorrido'); return; }
       started = true;
+      currentView = 'recorrido';
+      navButtons.forEach(b => { if (b.dataset.view === 'recorrido') b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
       welcome.hidden = true;
       loadingContainer.hidden = false;
       const script = document.createElement('script');
@@ -126,7 +166,7 @@
             loadingContainer.hidden = true;
             diagnosticsButton.disabled = false;
             fullscreenButton.disabled = false;
-            canvas.focus();
+            if (currentView === 'recorrido' && help.hidden) canvas.focus();
           }).catch(failed);
         } catch (error) { failed(error); }
       };
@@ -136,7 +176,7 @@
       if (instance && typeof unityDiagnostics !== 'undefined') unityDiagnostics.openDiagnosticsDiv(instance.GetMetricsInfo);
     });
     fullscreenButton.addEventListener('click', () => {
-      if (instance) instance.SetFullscreen(1);
+      if (instance) { navigate('recorrido'); instance.SetFullscreen(1); }
     });
   </script>
 </body>
