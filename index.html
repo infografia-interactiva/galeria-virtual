@@ -1,162 +1,143 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Galeria_Virtual_Ciencia</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-    <link rel="stylesheet" href="TemplateData/diagnostics.css">
-    <script src="TemplateData/diagnostics.js"></script>
-  </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <div id="unity-fullscreen-container">
-        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
-        <div id="unity-loading-container">
-          <div id="unity-loading-bar">
-            <div id="unity-logo"></div>
-            <div id="unity-progress-bar-empty">
-              <div id="unity-progress-bar-full"></div>
-            </div>
-          </div>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Infografía científica | Exposición virtual</title>
+  <link rel="shortcut icon" href="TemplateData/favicon.ico">
+  <link rel="stylesheet" href="TemplateData/diagnostics.css">
+  <link rel="stylesheet" href="TemplateData/style.css?v=4">
+  <script src="TemplateData/diagnostics.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="identity"><span class="eyebrow">Exposición virtual</span><h1>Infografía científica <span>· Lenguaje visual para entender la biodiversidad</span></h1></div>
+    <button id="help-button" type="button" aria-controls="help-panel" aria-expanded="false">Cómo recorrer</button>
+  </header>
+  <main id="unity-container">
+    <div id="unity-fullscreen-container">
+      <canvas id="unity-canvas" width="960" height="600" tabindex="-1" aria-label="Recorrido tridimensional de la exposición"></canvas>
+      <div id="unity-loading-container" role="status" aria-live="polite" hidden>
+        <div id="unity-loading-bar">
+          <span class="eyebrow">Exposición virtual</span>
+          <h2>Preparando la galería</h2>
+          <div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div>
+          <p id="loading-percent">0 %</p>
+          <p>La carga inicial depende de tu conexión.</p>
         </div>
       </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <img id="diagnostics-icon" src="TemplateData/webmemd-icon.png">
-        <div id="unity-build-title">Galeria_Virtual_Ciencia</div>
-      </div>
+      <section id="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-content">
+          <span class="eyebrow">Arte · Ciencia · Biodiversidad</span>
+          <h2 id="welcome-title">Infografía científica</h2>
+          <p class="subtitle">Lenguaje visual para entender la biodiversidad</p>
+          <p>Explora la exposición en un recorrido libre y descubre cinco estaciones multimedia con acceso a sus infografías interactivas.</p>
+          <button id="enter-button" class="primary" type="button">Entrar a la exposición</button>
+          <p class="small">En dispositivos táctiles, se recomienda la orientación horizontal.</p>
+        </div>
+      </section>
+      <section id="help-panel" aria-labelledby="help-title" hidden>
+        <div class="help-content">
+          <h2 id="help-title">Cómo recorrer la exposición</h2>
+          <h3>Computadora</h3><p>Haz clic en la galería para capturar el cursor. Usa W, A, S, D o las flechas para desplazarte y el ratón para mirar. Presiona Escape para liberar el cursor y usar los botones multimedia.</p>
+          <h3>Teléfono o tableta</h3><p>Usa el joystick izquierdo para desplazarte y desliza el dedo por la zona derecha para mirar. Se recomienda colocar el dispositivo horizontalmente.</p>
+          <h3>Estaciones multimedia</h3><p>Acércate a una estación para reproducir o detener su video, o abrir la infografía interactiva en otra pestaña.</p>
+          <button id="close-help" type="button" class="primary">Cerrar instrucciones</button>
+        </div>
+      </section>
+      <div id="unity-warning" role="alert" hidden></div>
     </div>
-    <script>
-      let canvas = document.querySelector("#unity-canvas");
-      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
-
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
-
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Prototipo_03.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/Prototipo_03.data.unityweb",
-        frameworkUrl: buildUrl + "/Prototipo_03.framework.js.unityweb",
-        codeUrl: buildUrl + "/Prototipo_03.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-
-        // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
-        // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
-        // explicitly point to the element tree root that is displayed in fullscreen mode.
-        fullscreenElementID: "unity-fullscreen-container",
-
-        companyName: "DefaultCompany",
-        productName: "Galeria_Virtual_Ciencia",
-        productVersion: "0.1.0",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
-      };
-
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-        // position the diagnostics icon in the corner on the canvas
-        let diagnostics_icon = document.getElementById("diagnostics-icon");
-        diagnostics_icon.style.position = "fixed";
-        diagnostics_icon.style.bottom = "10px";
-        diagnostics_icon.style.right = "0px";
-        canvas.after(diagnostics_icon);
-
-      } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "960px";
-        fullscreenContainer.style.height = "600px";
-      }
-
-
-      var script = document.createElement("script");
+    <footer id="unity-footer">
+      <span id="unity-build-title">Recorrido virtual · Cinco estaciones multimedia</span>
+      <div class="tools">
+        <button id="diagnostics-button" type="button" disabled title="Diagnóstico de rendimiento"><img id="diagnostics-icon" src="TemplateData/webmemd-icon.png" alt=""> <span>Diagnóstico</span></button>
+        <button id="unity-fullscreen-button" type="button" disabled>⛶ <span>Pantalla completa</span></button>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const canvas = document.querySelector('#unity-canvas');
+    const welcome = document.querySelector('#welcome');
+    const loadingContainer = document.querySelector('#unity-loading-container');
+    const progressBarFull = document.querySelector('#unity-progress-bar-full');
+    const percent = document.querySelector('#loading-percent');
+    const enterButton = document.querySelector('#enter-button');
+    const help = document.querySelector('#help-panel');
+    const helpButton = document.querySelector('#help-button');
+    const closeHelp = document.querySelector('#close-help');
+    const diagnosticsButton = document.querySelector('#diagnostics-button');
+    const fullscreenButton = document.querySelector('#unity-fullscreen-button');
+    let instance = null;
+    let started = false;
+    const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    document.documentElement.classList.toggle('touch-device', mobile);
+    function setHelp(open) {
+      if (open && document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+      help.hidden = !open;
+      helpButton.setAttribute('aria-expanded', String(open));
+      if (open) closeHelp.focus(); else helpButton.focus();
+    }
+    helpButton.addEventListener('click', () => setHelp(help.hidden));
+    closeHelp.addEventListener('click', () => setHelp(false));
+    function unityShowBanner(msg, type) {
+      const banner = document.querySelector('#unity-warning');
+      const div = document.createElement('div');
+      div.textContent = msg;
+      div.className = type === 'error' ? 'error-message' : 'warning-message';
+      banner.appendChild(div); banner.hidden = false;
+      if (type !== 'error') setTimeout(() => { div.remove(); banner.hidden = !banner.children.length; }, 5000);
+    }
+    const buildUrl = 'Build';
+    const loaderUrl = buildUrl + '/Prototipo_03.loader.js';
+    const config = {
+      arguments: [],
+      dataUrl: buildUrl + '/Prototipo_03.data.unityweb',
+      frameworkUrl: buildUrl + '/Prototipo_03.framework.js.unityweb',
+      codeUrl: buildUrl + '/Prototipo_03.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets',
+      fullscreenElementID: 'unity-fullscreen-container',
+      companyName: 'DefaultCompany',
+      productName: 'Galeria_Virtual_Ciencia',
+      productVersion: '0.1.0',
+      showBanner: unityShowBanner,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5)
+    };
+    function failed(message) {
+      loadingContainer.hidden = true;
+      unityShowBanner('No fue posible iniciar la galería. Recarga la página para intentarlo nuevamente. ' + String(message), 'error');
+    }
+    enterButton.addEventListener('click', () => {
+      if (started) return;
+      started = true;
+      welcome.hidden = true;
+      loadingContainer.hidden = false;
+      const script = document.createElement('script');
       script.src = loaderUrl;
+      script.onerror = () => failed('No se pudo cargar el archivo de inicio.');
       script.onload = () => {
-        const loadingContainer = document.querySelector("#unity-loading-container");
-        const progressBarFull = document.querySelector("#unity-progress-bar-full");
-
-        createUnityInstance(canvas, config, (progress) => {
-          if (progress < 1) {
-            loadingContainer.style.display = "block";
-            progressBarFull.style.width = 100 * progress + "%";
-          } else {
-            loadingContainer.style.display = "none";
-          }
-        }).then((unityInstance) => {
-                document.getElementById("diagnostics-icon").onclick = () => {
-                  unityDiagnostics.openDiagnosticsDiv(unityInstance.GetMetricsInfo);
-                };
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
+        try {
+          createUnityInstance(canvas, config, (progress) => {
+            const value = Math.max(0, Math.min(100, Math.round(progress * 100)));
+            progressBarFull.style.width = value + '%';
+            percent.textContent = value + ' %';
+          }).then((unityInstance) => {
+            instance = unityInstance;
+            loadingContainer.hidden = true;
+            diagnosticsButton.disabled = false;
+            fullscreenButton.disabled = false;
+            canvas.focus();
+          }).catch(failed);
+        } catch (error) { failed(error); }
+      };
       document.body.appendChild(script);
-
-    </script>
-  </body>
+    });
+    diagnosticsButton.addEventListener('click', () => {
+      if (instance && typeof unityDiagnostics !== 'undefined') unityDiagnostics.openDiagnosticsDiv(instance.GetMetricsInfo);
+    });
+    fullscreenButton.addEventListener('click', () => {
+      if (instance) instance.SetFullscreen(1);
+    });
+  </script>
+</body>
 </html>
